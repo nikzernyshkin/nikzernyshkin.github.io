@@ -1,126 +1,172 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ripidle — Wayland idle daemon</title>
-  <style>
-    :root {
-      --bg: #0f1117;
-      --surface: #171a24;
-      --border: #262b3d;
-      --text: #e6e9f2;
-      --muted: #9aa3b8;
-      --accent: #7aa2f7;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 48px 20px;
-    }
-
-    .container {
-      max-width: 780px;
-      margin: 0 auto;
-    }
-
-    header {
-      margin-bottom: 40px;
-    }
-
-    h1 {
-      font-size: 2.2rem;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }
-
-    .lead {
-      color: var(--muted);
-      font-size: 1.1rem;
-      margin-bottom: 20px;
-    }
-
-    .btn {
-      display: inline-block;
-      background: var(--accent);
-      color: #0b0e14;
-      font-weight: 600;
-      text-decoration: none;
-      padding: 10px 18px;
-      border-radius: 8px;
-    }
-
-    section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      margin-bottom: 24px;
-    }
-
-    h2 {
-      font-size: 1.25rem;
-      margin-bottom: 12px;
-    }
-
-    p {
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
-    pre {
-      background: #0b0d13;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px;
-      overflow-x: auto;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.92rem;
-      color: #d5dcf0;
-    }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 32px;
-    }
-  </style>
+  <meta name="theme-color" content="#131417" />
+  <meta name="description" content="Профиль и публичные репозитории Nik Zernyshkin (@nikzernyshkin) на GitHub." />
+  <meta property="og:title" content="Nik Zernyshkin — GitHub" />
+  <meta property="og:description" content="Проекты и README с GitHub: Kotlin, Android, Linux, Rust и Wayland." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/273913558?v=4" />
+  <title>Nik Zernyshkin — проекты на GitHub</title>
+  <link rel="icon" type="image/png" href="https://avatars.githubusercontent.com/u/273913558?v=4" />
+  <link rel="preconnect" href="https://api.github.com" />
+  <link rel="preconnect" href="https://avatars.githubusercontent.com" />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    (function () {
+      try {
+        var root = document.documentElement;
+        var params = new URLSearchParams(window.location.search);
+        var lang = params.get("lang") || localStorage.getItem("portfolio-language");
+        if (lang !== "ru" && lang !== "en") {
+          var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+          lang = /^ru(-|_|$)/i.test(nav) ? "ru" : "en";
+        }
+        root.lang = lang;
+        var theme = localStorage.getItem("portfolio-theme");
+        root.dataset.theme = theme === "light" ? "light" : "dark";
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>ripidle</h1>
-      <p class="lead">Лёгкий демон отслеживания простоя для Wayland на Rust с управлением через сокет.</p>
-      <a class="btn" href="https://github.com/nikzernyshkin/ripidle">GitHub</a>
-    </header>
+  <a class="skip-link" href="#projects" data-i18n="skipToProjects">Перейти к проектам</a>
 
-    <section>
-      <h2>Быстрый старт</h2>
-      <p>Сборка и запуск демона:</p>
-      <pre><code>cargo build --release
-./target/release/ripidle</code></pre>
+  <header class="site-header">
+    <div class="topbar container">
+      <a class="brand" href="index.html" aria-label="nikzernyshkin">
+        <span class="brand-mark" aria-hidden="true">~/</span><span class="brand-name">nikzernyshkin</span>
+      </a>
+      <div class="header-controls">
+        <div class="lang-switch" role="group" data-lang-switch aria-label="Язык интерфейса">
+          <button class="lang-btn" type="button" data-lang="ru" aria-pressed="true">RU</button>
+          <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Светлая тема" title="Светлая тема">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page container">
+    <section class="profile-section" aria-labelledby="profile-name">
+      <div class="profile-head">
+        <img
+          id="profile-avatar"
+          class="avatar"
+          src="https://avatars.githubusercontent.com/u/273913558?v=4"
+          alt="Nik Zernyshkin"
+          width="60"
+          height="60"
+          fetchpriority="high"
+        />
+        <div class="profile-identity">
+          <div class="name-row">
+            <h1 id="profile-name">Nik Zernyshkin</h1>
+            <a id="profile-handle" class="profile-handle" href="https://github.com/nikzernyshkin" target="_blank" rel="noopener noreferrer">@nikzernyshkin</a>
+          </div>
+          <div id="profile-status" class="profile-status">
+            <span id="profile-status-emoji" class="status-emoji" aria-hidden="true">⬛</span>
+            <span id="profile-status-text">13 y.o. kotlin dev (no)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bio-line">
+        <span class="bio-prompt" aria-hidden="true">$</span>
+        <code id="profile-bio">echo "100 bad days made 100 good stories" &gt; /dev/null</code>
+      </div>
+
+      <div class="profile-bottom">
+        <div id="profile-links" class="profile-links links"></div>
+        <div class="profile-stats" aria-label="GitHub stats">
+          <a id="stat-repos-link" class="stat-item" href="https://github.com/nikzernyshkin?tab=repositories" target="_blank" rel="noopener noreferrer" data-i18n-title="reposStat" title="Репозитории"><span class="stat-key">repos:</span> <strong id="stat-repos">6</strong></a>
+          <a id="stat-followers-link" class="stat-item" href="https://github.com/nikzernyshkin?tab=followers" target="_blank" rel="noopener noreferrer" data-i18n-title="followersStat" title="Подписчики"><span class="stat-key">followers:</span> <strong id="stat-followers">0</strong></a>
+          <a id="stat-following-link" class="stat-item" href="https://github.com/nikzernyshkin?tab=following" target="_blank" rel="noopener noreferrer" data-i18n-title="followingStat" title="Подписки"><span class="stat-key">following:</span> <strong id="stat-following">2</strong></a>
+        </div>
+      </div>
     </section>
 
-    <section>
-      <h2>Управление на лету</h2>
-      <p>Перечитать текущий конфиг или подгрузить новый без перезапуска сессии:</p>
-      <pre><code>ripidle msg reload
-ripidle msg load ~/.config/ripidle/alt.toml</code></pre>
-    </section>
+    <section id="projects" class="projects-section" aria-labelledby="projects-title">
+      <div class="section-header">
+        <h2 id="projects-title"><span class="hash-prefix" aria-hidden="true">## </span><span data-i18n="projectsTitle">Проекты</span><span class="count-inline" aria-hidden="true"> (<span id="projects-count">6</span>)</span></h2>
+        <div class="sync-controls">
+          <div id="sync-status" class="sync-status" data-status="snapshot" role="status" aria-live="polite">
+            <span id="sync-dot" class="sync-dot" aria-hidden="true"></span>
+            <span id="sync-text">сохранённый снимок</span>
+          </div>
+          <button id="refresh-data" class="text-btn" type="button" aria-label="Обновить данные с GitHub" title="Обновить данные с GitHub">
+            <span data-i18n="refreshShort">Обновить</span>
+          </button>
+        </div>
+      </div>
 
-    <footer>
-      Сделано на Rust · ripidle
-    </footer>
-  </div>
+      <div class="projects-toolbar">
+        <div class="toolbar-row">
+          <div class="search-box">
+            <span class="search-prompt" aria-hidden="true">&gt;</span>
+            <label class="sr-only" for="repo-search" data-i18n="searchLabel">Поиск по репозиториям</label>
+            <input id="repo-search" type="search" autocomplete="off" spellcheck="false" placeholder="Название, описание или тег…" data-i18n-placeholder="searchPlaceholder" />
+            <button id="search-clear" class="search-clear" type="button" aria-label="Очистить поиск" data-i18n-aria="clearSearch" hidden>×</button>
+            <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+          </div>
+
+          <div class="select-wrap">
+            <label class="sr-only" for="language-filter" data-i18n="filterByLanguage">Фильтр по языку программирования</label>
+            <select id="language-filter" aria-label="Фильтр по языку программирования" data-i18n-aria="filterByLanguage"></select>
+          </div>
+
+          <div class="select-wrap">
+            <label class="sr-only" for="repo-sort" data-i18n="sortLabel">Сортировка репозиториев</label>
+            <select id="repo-sort" aria-label="Сортировка репозиториев" data-i18n-aria="sortLabel">
+              <option value="updated" data-i18n="sortUpdated">По дате обновления</option>
+              <option value="stars" data-i18n="sortStars">По звёздам</option>
+              <option value="name" data-i18n="sortName">По названию</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="results-line">
+          <span id="results-summary">6 проектов</span>
+        </div>
+      </div>
+
+      <div id="projects-grid" class="repo-list"></div>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <h3 data-i18n="emptyTitle">Репозитории не найдены</h3>
+        <p data-i18n="emptyText">Попробуй изменить поисковый запрос или сбросить фильтры.</p>
+        <button id="reset-filters" class="btn" type="button" data-i18n="resetFilters">Сбросить фильтры</button>
+      </div>
+
+      <noscript>
+        <div class="noscript-note">
+          <p>Включи JavaScript, чтобы увидеть живой список репозиториев. Ссылки напрямую на GitHub:</p>
+          <ul>
+            <li><a href="https://github.com/nikzernyshkin/Kernix">Kernix</a></li>
+            <li><a href="https://github.com/nikzernyshkin/ripidle">ripidle</a></li>
+            <li><a href="https://github.com/nikzernyshkin/Files">Files</a></li>
+            <li><a href="https://github.com/nikzernyshkin/ExpressiveDots">ExpressiveDots</a></li>
+            <li><a href="https://github.com/nikzernyshkin/Singularity">Singularity</a></li>
+            <li><a href="https://github.com/nikzernyshkin/nikzernyshkin.github.io">nikzernyshkin.github.io</a></li>
+          </ul>
+        </div>
+      </noscript>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p data-i18n="footerData">Профиль, репозитории и README — с GitHub.</p>
+    <a href="https://github.com/nikzernyshkin/nikzernyshkin.github.io" target="_blank" rel="noopener noreferrer">
+      <span data-i18n="sourceCode">Код сайта</span> ↗
+    </a>
+  </footer>
+
+  <script src="data/github-data.js"></script>
+  <script src="shared.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
